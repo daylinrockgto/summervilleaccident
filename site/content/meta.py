@@ -73,4 +73,8 @@ META = {
     # keyphrase | CTA form.
     "can-a-moncks-corner-motorcycle-accident-lawyer-sue-when-a-defective-part-causes-your-crash": ("Moncks Corner Motorcycle Accident Lawyer | Ask Who Pays",
         "Did a brake or tire fail? A Moncks Corner motorcycle accident lawyer explains when the maker, dealer or shop pays and why to keep the bike. Call today."),
+    # November 30, 2026 post. The title and description are the draft's own metadata, and the title is in the
+    # keyphrase | CTA form.
+    "can-a-goose-creek-slip-and-fall-lawyer-help-after-a-fall-on-federal-property": ("Goose Creek Slip and Fall Lawyer | See the 2-Year Rule",
+        "Fell at the Navy Exchange or a post office? A Goose Creek slip and fall lawyer explains the federal claim form, the 2-year deadline and who pays. Call now."),
 }
