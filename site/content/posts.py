@@ -1604,9 +1604,37 @@ faq_ld(p15, 'Questions Moncks Corner Riders Ask About Defective Motorcycle Parts
 # number in the site's tel format replaced the draft's two phone links, its full URLs became internal links, and its
 # metadata block stays out of the page copy. The title and description are the draft's own. The photos under H2s 3 and 5
 # are listed in images.json under this post's slug.
-#SOURCECHECK
+# The FTCA sections in 28 U.S.C. (1346, 2671 to 2680, 2401, 2402, 1402 and 121), 28 C.F.R. Part 14, the Navy's claim
+# rules in 32 C.F.R. Part 750, the Postal Service's in 39 C.F.R. Part 912, Wintersteen, McNeil, Orleans, Feres, 15-3-530
+# and 15-78-30, the Census geocoder, the DoD installation directory, DeCA's two store pages, the Berkeley County
+# courthouse listing and GSA's SF 95 page were checked against the sources below on November 30. About 100 claims were
+# checked, and seven passages were corrected to match them. The commissary item now names both DeCA stores, because
+# the Weapons Station store at 1797 Red Bank Road is in Goose Creek. The contractor paths add Williams v. United States
+# (4th Cir. 1995), which rejected a nondelegable duty argument over a contractor-maintained lobby floor. Wintersteen
+# restated an older test, 2675(a) also allows a deemed denial after six months, Orleans called control "a critical
+# element", the denial clock runs from the actual mailing, and 2680 holds more than two exceptions. The Navy Exchange
+# address comes from a search-engine copy of the base facilities page and the Census geocoder, because
+# mynavyexchange.com and the base site refuse automated requests. "Certified or registered mail" trips the build's
+# Rule 7.4 word check, so that phrase was reworded.
 USC_2675 = "https://www.law.cornell.edu/uscode/text/28/2675"
 GSA_SF95 = "https://www.gsa.gov/reference/forms/claim-for-damage-injury-or-death"
+USC_1346 = "https://www.law.cornell.edu/uscode/text/28/1346"
+USC_FTCA = "https://www.law.cornell.edu/uscode/text/28/part-VI/chapter-171"
+USC_2401_LII = "https://www.law.cornell.edu/uscode/text/28/2401"
+USC_2402 = "https://www.law.cornell.edu/uscode/text/28/2402"
+USC_1402 = "https://www.law.cornell.edu/uscode/text/28/1402"
+CFR_28_14 = "https://www.ecfr.gov/current/title-28/chapter-I/part-14"
+CFR_32_750 = "https://www.ecfr.gov/current/title-32/subtitle-A/chapter-VI/subchapter-E/part-750"
+CFR_39_912 = "https://www.ecfr.gov/current/title-39/chapter-I/subchapter-N/part-912"
+MCNEIL = "https://www.law.cornell.edu/supremecourt/text/508/106"
+ORLEANS = "https://www.law.cornell.edu/supremecourt/text/425/807"
+FERES = "https://www.law.cornell.edu/supremecourt/text/340/135"
+WILLIAMS_4TH = "https://www.courtlistener.com/opinion/7031860/williams-v-united-states/"
+MOS_JBLG = "https://installations.militaryonesource.mil/military-installation/joint-base-charleston"
+MOS_JBLG_HEALTH = "https://installations.militaryonesource.mil/military-installation/joint-base-charleston/health/health-care"
+MOS_JBLG_HOUSING = "https://installations.militaryonesource.mil/military-installation/joint-base-charleston/housing/housing"
+DECA_NWS = "https://corp.commissaries.com/shopping/store-locations/jblg-nws"
+DECA_AB = "https://corp.commissaries.com/shopping/store-locations/jblg-ab"
 p16 = post(hero_image='call-a-goose-creek-slip-and-fall-lawyer-before-the-federal-deadline-runs.jpg',
      hero_caption="A woman in a denim jacket and red sneakers grabs the railing as she falls on an indoor staircase.",
      category='Slip and fall', date='2026-11-30', modified='2026-11-30',
@@ -1622,7 +1650,7 @@ p16 = post(hero_image='call-a-goose-creek-slip-and-fall-lawyer-before-the-federa
          f"<p>Yes. Under 28 U.S.C. 1346(b)(1), federal courts hear injury claims caused by a federal employee's negligence on the job. The test is whether a private person in the same spot would be liable under local law. For a fall in Goose Creek, that means South Carolina law. So the rules Frost Law Group's <a href=\"[[{SLIPP}]]\">slip and fall attorneys</a> use against a store also decide whether the government owes you.</p>"
          "<p>Section 2674 makes the United States liable “in the same manner and to the same extent as a private individual under like circumstances.” That sounds simple. It is not. The government brings its own forms, deadlines and limits, and they trip up anyone who treats a fall on base like a store claim.</p>"
          "<h3>South Carolina Premises Rules Still Decide Fault</h3>"
-         "<p>The Supreme Court of South Carolina set the test in Wintersteen v. Food Lion, Inc., filed February 26, 2001. A hurt shopper has to show one of two things. Either a specific act of the owner created the danger, or the owner knew or should have known about it and failed to fix it. The court added that a merchant is not an insurer of its customers' safety. A puddle by the Navy Exchange registers gets judged like a puddle at any Goose Creek grocery store.</p>"
+         "<p>The Supreme Court of South Carolina restated its long-standing test in Wintersteen v. Food Lion, Inc., filed February 26, 2001. A hurt shopper has to show one of two things. Either a specific act of the owner created the danger, or the owner knew or should have known about it and failed to fix it. The court added that a merchant is not an insurer of its customers' safety. A puddle by the Navy Exchange registers gets judged like a puddle at any Goose Creek grocery store.</p>"
          "<h3>A Federal Judge Decides the Case, Not a Jury</h3>"
          "<p>Section 2402 says these cases “shall be tried by the court without a jury.” One federal judge hears the evidence and decides fault and damages. Section 2674 also bars punitive damages and interest before judgment. Your photos and medical records go to that judge, not to a jury of your neighbors. What a judge awards still turns on proof a lawyer has to gather and test.</p>"
          "<h3>Why the Claim Names the Government and Not the Employee</h3>"
@@ -1630,14 +1658,14 @@ p16 = post(hero_image='call-a-goose-creek-slip-and-fall-lawyer-before-the-federa
          "<h2>Where Federal Property Sits in and Around Goose Creek</h2>"
          "<p>In Goose Creek, the federal ground most people visit sits off Red Bank Road. That road leads to the Weapons Station side of Joint Base Lindsey Graham, formerly Joint Base Charleston. The Defense Department's online installation directory uses the new name. The Navy Exchange at 1765 Red Bank Road sits inside Goose Creek city limits, in Berkeley County, according to a Census Bureau address lookup.</p>"
          "<p>Not every building near the base is federal in the same way. The difference decides who gets your claim. Here is how the main places sort out.</p>"
-         "<ul><li>The Navy Exchange is a Navy store, and its employees count as federal workers for injury claims.</li><li>Naval Health Clinic Charleston on the Weapons Station is one of two clinics the base directory lists.</li><li>The Defense Commissary Agency runs the joint base commissary at 103 Lawson Drive, which a Census lookup places in North Charleston.</li><li>A fall in a post office lobby or on its steps goes through the Postal Service's own claim rules.</li><li>Base family housing looks federal, but private companies run it, and that changes the claim.</li></ul>"
+         "<ul><li>The Navy Exchange is a Navy store, and its employees count as federal workers for injury claims.</li><li>Naval Health Clinic Charleston on the Weapons Station is one of two clinics the base directory lists.</li><li>The Defense Commissary Agency runs two commissaries on the joint base. A Census lookup places the Weapons Station store at 1797 Red Bank Road in Goose Creek and the Air Base store at 103 Lawson Drive in North Charleston.</li><li>A fall in a post office lobby or on its steps goes through the Postal Service's own claim rules.</li><li>Base family housing looks federal, but private companies run it, and that changes the claim.</li></ul>"
          "<p>The Exchange and the housing cause the most confusion, so take them one at a time.</p>"
          "<h3>Why the Navy Exchange Counts as the Federal Government</h3>"
          "<p>Navy claim rules answer this one directly. Under 32 C.F.R. 750.23(c)(3), Navy Exchanges run on their own revenue, not money Congress appropriates. The rule notes that courts have found them to be arms of the federal government. A claim over an Exchange employee's act on the job is handled under the Federal Tort Claims Act. So a spill an Exchange worker left in an aisle is a federal claim, even though the store looks like any big retailer.</p>"
          "<h3>Base Housing Run by a Private Company</h3>"
          "<p>Weapons Station family housing is JBWS Charleston Homes, a Balfour Beatty community, per the housing page in that same directory. The same page says Hunt Military Communities manages the privatized Air Base housing. Section 2671 leaves “any contractor with the United States” out of the definition of a federal agency. So a fall on a broken step outside a base home may mean a claim against the housing company and its insurer. A lawyer reads the lease and the ownership papers to confirm which one.</p>"
          "<h2>What a Goose Creek Slip and Fall Lawyer Puts on the Federal Claim Form</h2>"
-         f"<p>Before any lawsuit, the claim goes to the agency on paper. <a href=\"{USC_2675}\" rel=\"noopener\" target=\"_blank\">Section 2675 of Title 28</a> bars a suit until the agency has the claim and has finally denied it in writing. The Supreme Court enforced that order in McNeil v. United States, decided May 17, 1993. McNeil sued first and sent the agency his claim four months later, and the Court held his suit could not go forward.</p>"
+         f"<p>Before any lawsuit, the claim goes to the agency on paper. <a href=\"{USC_2675}\" rel=\"noopener\" target=\"_blank\">Section 2675 of Title 28</a> bars a suit until the agency has the claim and has finally denied it in writing, or has let six months pass without deciding. The Supreme Court enforced that order in McNeil v. United States, decided May 17, 1993. McNeil sued first and sent the agency his claim four months later, and the Court held his suit could not go forward.</p>"
          f"<p>Most claimants use <a href=\"{GSA_SF95}\" rel=\"noopener\" target=\"_blank\">Standard Form 95, the federal Claim for Damage, Injury, or Death</a>. The General Services Administration ties the form to 28 C.F.R. 14.2. It looks short. Every box matters, and one box matters more than the rest combined.</p>"
          "<h3>What Counts as Presenting the Claim</h3>"
          "<p>Under 28 C.F.R. 14.2(a), a claim is presented when the agency receives a signed Standard Form 95 or other written notice of the incident. It must ask for money damages in a sum certain, meaning one exact dollar amount. The word that matters is “receives.” A claim mailed on the last day that arrives a week later is a week late.</p>"
@@ -1667,20 +1695,20 @@ p16 = post(hero_image='call-a-goose-creek-slip-and-fall-lawyer-before-the-federa
          "<h3>Six Months of Agency Silence</h3>"
          "<p>Under Section 2675(a), an agency that has not decided within six months may be treated as having denied the claim. That choice belongs to you. You may keep waiting if talks look productive, or you may file suit once six months pass. An amendment under 28 C.F.R. 14.2(c) restarts that six-month window. Filing suit too early, before either a denial or six full months, is the mistake McNeil made.</p>"
          "<h3>Six Months After a Written Denial</h3>"
-         "<p>Under 28 C.F.R. 14.9(a), a final denial must be in writing and sent by registered mail or another tracked Postal Service method the rule names. It must tell you that you may sue in a U.S. District Court within 6 months after the mailing date. The count starts from the mailing date on the letter, not the day you open it. Section 14.9(b) lets you ask the agency to reconsider before that window closes.</p>"
+         "<p>Under 28 C.F.R. 14.9(a), a final denial must be in writing and sent by registered mail or another tracked Postal Service method the rule names. It must tell you that you may sue in a U.S. District Court within 6 months after the mailing date. The count starts on the day the agency mailed the denial, not the day you open it. Section 14.9(b) lets you ask the agency to reconsider before that window closes.</p>"
          "<h2>When a Contractor Mopped the Floor or Ran the Building</h2>"
          "<p>Who was holding the mop? On federal property, that question can move the whole claim. Section 2671 leaves “any contractor with the United States” out of the definition of a federal agency. The Navy's rules say it plainly in 32 C.F.R. 750.23(c)(2). The United States is generally not liable for the negligence of its contractors.</p>"
          "<p>Contracting is a big part of how federal work gets done. In United States v. Orleans, decided June 1, 1976, the Supreme Court said billions of federal dollars go to contractors each year. If a contract cleaning crew mopped the floor and left no warning, your claim may belong against that company under South Carolina law.</p>"
          "<h3>The Control Test From United States v. Orleans</h3>"
-         "<p>Orleans looked at the government's power “to control the detailed physical performance of the contractor.” That power is what separates an agency from a contractor. The real question is whether the government supervises the day-to-day work. Federal money and federal standards alone do not make a contractor an agency. So the contract, and how the work actually ran, decide which side a cleaning crew falls on.</p>"
+         "<p>Orleans looked at the government's power “to control the detailed physical performance of the contractor.” The Court called that power a critical element in telling an agency from a contractor. The real question is whether the government supervises the day-to-day work. Federal money and federal standards alone do not make a contractor an agency. So the contract, and how the work actually ran, decide which side a cleaning crew falls on.</p>"
          "<h3>Three Narrow Paths Back to the Government</h3>"
          "<p>The Navy's rules list three limited exceptions. Courts in some jurisdictions have used them to allow a claim against the United States despite a contractor's role. Section 750.23(c)(2) names them.</p>"
          "<ul><li>The contracted work counts as an inherently dangerous activity.</li><li>The law created a nondelegable duty that stays with the government.</li><li>The government kept control over parts of the contract and failed to use that control reasonably.</li></ul>"
-         "<p>None of the three is automatic. Each turns on the contract, the court and the facts of your fall.</p>"
+         "<p>None of the three is automatic. The federal appeals court that hears South Carolina's cases has narrowed them. In Williams v. United States, decided March 31, 1995, the Fourth Circuit rejected a nondelegable duty argument over a fall on a wet lobby floor that a contractor maintained. Each path turns on the contract, the court and the facts of your fall.</p>"
          "<h3>Filing Against the Contractor in Berkeley County</h3>"
          "<p>A claim against a private contractor follows South Carolina's ordinary injury rules, including the three years in Section 15-3-530(5). The South Carolina Judicial Branch lists the Berkeley County Courthouse at 300-B California Avenue in Moncks Corner. It sits in the Ninth Judicial Circuit. Whether a suit belongs there or in another county depends on the state's venue rules. When it is unclear who caused the hazard, a lawyer can pursue both tracks at once so neither deadline runs out.</p>"
          "<h2>Defenses the Government Raises After a Fall on Base</h2>"
-         "<p>The statute and the case law give the government two defenses that can end a claim before anyone measures the puddle. One looks at the decision behind the hazard. The other looks at who got hurt and why that person was on base.</p>"
+         "<p>Two of the government's defenses can end a claim before anyone measures the puddle. One looks at the decision behind the hazard. The other looks at who got hurt and why that person was on base.</p>"
          "<p>Neither defense is automatic. Each depends on facts that are easy to lose. Who set the floor-cleaning schedule? Who wrote the inspection policy? Why were you on base that day? Pin those answers down early, while the people who know them still work in the same building.</p>"
          "<h3>Decisions Protected as Discretionary Functions</h3>"
          "<p>Section 2680(a) excludes claims based on “a discretionary function or duty,” whether or not the discretion was abused. The government may argue that how a floor was designed, or how often it was inspected, was a protected policy choice. A worker who walked past a known spill raises a different question. Where that line falls for your hazard is something a lawyer has to research.</p>"
@@ -1705,6 +1733,29 @@ p16 = post(hero_image='call-a-goose-creek-slip-and-fall-lawyer-before-the-federa
          "<p>Tara L. Frost and Jack C. Frost meet clients at 128 Linwood Lane, Summerville, SC 29483. Call Frost First at " + TEL + ", day or night, for a free consultation.</p>"
          "<p>Would you rather write first? Tell the firm where you fell and when through the <a href=\"[[contact]]\">contact page</a>. No lawyer can promise how an agency or a federal judge will rule.</p>"
      ),
-     sources=[],
+     sources=[("28 U.S.C. § 1346 (Federal Tort Claims Act jurisdiction)", USC_1346, False),
+              ("28 U.S.C. §§ 2671 to 2680 (Federal Tort Claims Act procedure and exceptions)", USC_FTCA, False),
+              ("28 U.S.C. § 2401 (time limits)", USC_2401_LII, False),
+              ("28 U.S.C. § 2402 (trial without a jury)", USC_2402, False),
+              ("28 U.S.C. § 1402 (venue)", USC_1402, False),
+              ("28 U.S.C. § 121 (District of South Carolina divisions)", USC_121, False),
+              ("28 C.F.R. Part 14 (administrative claims)", CFR_28_14, False),
+              ("32 C.F.R. Part 750 (Navy tort claims)", CFR_32_750, False),
+              ("39 C.F.R. Part 912 (Postal Service tort claims)", CFR_39_912, False),
+              ("GSA, Standard Form 95", GSA_SF95, False),
+              ("Wintersteen v. Food Lion, Inc., S.C. Sup. Ct. Op. No. 25254 (2001)", WINTERSTEEN, False),
+              ("McNeil v. United States, 508 U.S. 106 (1993)", MCNEIL, False),
+              ("United States v. Orleans, 425 U.S. 807 (1976)", ORLEANS, False),
+              ("Feres v. United States, 340 U.S. 135 (1950)", FERES, False),
+              ("Williams v. United States, 50 F.3d 299 (4th Cir. 1995)", WILLIAMS_4TH, False),
+              ("S.C. Code § 15-3-530 (filing deadlines)", CODE_15_3, False),
+              ("S.C. Code § 15-78-30 (Tort Claims Act definitions)", CODE_15_78, False),
+              ("Census Bureau Geocoder", CENSUS_GEOCODER, False),
+              ("Military OneSource, Joint Base Lindsey Graham", MOS_JBLG, False),
+              ("Military OneSource, Joint Base Lindsey Graham health care", MOS_JBLG_HEALTH, False),
+              ("Military OneSource, Joint Base Lindsey Graham housing", MOS_JBLG_HOUSING, False),
+              ("Defense Commissary Agency, Weapons Station commissary", DECA_NWS, False),
+              ("Defense Commissary Agency, Air Base commissary", DECA_AB, False),
+              ("S.C. Judicial Branch, Berkeley County courthouse", SCCOURTS_BERKELEY, False)],
      related=[SLIPP, SLIPP + "/retail-slip-and-fall-lawyers-in-summerville", BERK + "/goose-creek-car-accident-lawyers", "who-can-a-moncks-corner-slip-and-fall-lawyer-hold-liable-for-your-fall"])
 faq_ld(p16, 'Questions Goose Creek Residents Ask About Falls on Federal Property')
