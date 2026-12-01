@@ -40,7 +40,8 @@ Built November 19, 2026 from Jon's "Frost Law | SC | Statewide | Search" handoff
 - "How We Work With Clients Outside Summerville" (one office, consultations by phone, video or in person, we can come to you if you are hurt) and "South Carolina Law That Shapes Your Claim" (three years under § 15-3-530, two years under the Tort Claims Act, modified comparative negligence with no recovery past 50%, mandatory uninsured motorist coverage).
 - A local block for the geo with 2024 figures from the SCDPS Traffic Collision Fact Book, cited and linked on the page.
 - Truck pages swap the car body for truck copy: carrier records, the six-month duty-status retention rule (49 C.F.R. § 395.8(k)), the $750,000 minimum for interstate general freight (49 C.F.R. § 387.9) and the motor carrier definition (49 C.F.R. § 390.5), all from the truck accident parent page.
-- `noindex, nofollow` meta plus the `X-Robots-Tag` header, a self-referencing canonical, and no sitemap entry.
+- `noindex, follow` meta plus the `X-Robots-Tag` header, a self-referencing canonical, and no sitemap entry.
+- Since December 1: a "Where Crashes Happen" section with the geo's own 2024 Fact Book tables (top roads, busiest interchanges, what officers listed most often, who wrote the reports), and the page's own keyword wording through the headings and FAQs. The subhead leads with the visitor ("Hurt in a car wreck? Free case review, no fee unless we win.") and its second line names the geo and the Summerville office.
 
 ## Display paths for the ads
 

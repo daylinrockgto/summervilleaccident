@@ -224,7 +224,7 @@ page that must stay noindex.
 
 ## 6. Landing page checklist (what `/lp/` already does, keep it that way)
 
-- `noindex, nofollow` meta tag plus an `X-Robots-Tag` header on `/lp/*`. Never block `/lp/` in robots.txt: Google
+- `noindex, follow` meta tag plus an `X-Robots-Tag` header on `/lp/*`. Never block `/lp/` in robots.txt: Google
   has to crawl the page to see the noindex, and AdsBot has to crawl it to score landing page experience.
 - H1 matches the ad group keyword (`?kw=`), form above the fold on desktop and phone, phone number in the
   header, a tap-to-call band and a sticky call/review bar on phones.

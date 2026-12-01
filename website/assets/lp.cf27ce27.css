@@ -24,6 +24,8 @@ header .w{display:flex;align-items:center;justify-content:space-between;height:7
 .eyebrow{display:inline-block;font-weight:800;color:var(--rust);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
 h1{font-family:var(--display);font-weight:600;font-size:50px;line-height:1.04;margin:0 0 12px;color:var(--navy-3);letter-spacing:-.01em;font-variation-settings:"opsz" 72,"SOFT" 30;text-wrap:balance}
 .sub{font-size:20px;font-weight:700;margin:0 0 14px;color:var(--navy)}
+.sub .from{display:block;margin-top:5px;font-size:15px;font-weight:600;color:var(--muted)}
+.eb-m{display:none}
 .checks{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
 .checks li{display:flex;gap:10px;align-items:center;font-weight:700;font-size:15.5px}
 .checks svg{width:20px;height:20px;flex:0 0 auto;color:var(--ok)}
@@ -97,6 +99,8 @@ ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-te
 ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:15.5px}
 ol.steps li::before{content:counter(s);flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--rust);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
 ol.steps b{color:var(--navy-3)}
+ul.facts{list-style:none;margin:6px 0 0;padding:0;font-size:15px;color:var(--muted)}ul.facts li{padding:7px 0;border-top:1px solid var(--line)}ul.facts li:first-child{border-top:0}ul.facts strong{color:var(--navy-3);display:block}
+.factgrid .card p{margin-top:10px;font-size:14px}.factnote{margin:16px 0 0;font-size:14.5px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:700;font-size:14.5px;color:var(--navy)}
 .cta-inline{margin-top:20px;display:inline-flex;width:auto;padding:14px 22px}
@@ -150,16 +154,21 @@ footer a{color:#d8dee8}
  .team img{height:180px;object-fit:cover;object-position:50% 32%}
  .hphone{display:none}.hcall{display:inline-flex;background:var(--rust);color:#fff;font-weight:800;text-decoration:none;border-radius:8px;padding:9px 13px;font-size:14px;white-space:nowrap}
  .hero{padding:10px 0 24px}.hero .box{padding:16px;border-radius:14px;gap:12px}
- h1{font-size:35px}.sub{font-size:18px}
+ h1{font-size:32px}.sub{font-size:18px;line-height:1.35}.sub .from{font-size:14px;margin-top:3px}
+ .eb-d{display:none}.eb-m{display:inline}.eyebrow{font-size:11.5px;letter-spacing:.12em}
+ /* First screen on a phone (2026-12-01): the form's first buttons have to be visible without scrolling, so the card is
+    tighter and the sticky bar waits until the hero call band has scrolled away (body.past-band, set in lp.js). */
+ form.f{padding:14px 16px 16px}.f h2{font-size:20px;margin:0 0 2px}.f .fs{font-size:13px;margin:0 0 6px}.fproof{margin:0 0 8px}.step-label{margin:0 0 6px}.q{margin:0 0 8px}
  .callband{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;text-decoration:none;border-radius:12px;padding:14px 16px}
  .callband .ring{flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:var(--rust);display:grid;place-items:center;color:#fff;box-shadow:0 0 0 7px rgba(163,58,30,.22)}
  .callband b{display:block;font-size:25px;line-height:1.1}.callband small{display:block;color:#f3c9b9;font-weight:700;font-size:13px}
- .f{padding:18px}.f input,.f select,.f textarea{padding:11px;margin-bottom:8px}
+ .f input,.f select,.f textarea{padding:11px;margin-bottom:8px}
  .trust .w{grid-template-columns:1fr 1fr;padding:16px}
  .revs,ol.steps,.g3{grid-template-columns:1fr}.g3.dm{grid-template-columns:1fr 1fr;gap:10px}.dm .card{padding:13px}.dm .card b{font-size:15.5px}.dm .card p{font-size:13.5px}
  h2.h{font-size:30px}section.s{padding:36px 0}section.results{padding:34px 0 30px}.rgrid{gap:10px}.rgrid li{padding:14px 13px 13px}.rgrid b{font-size:27px}.rgrid span{font-size:13px}.fee .big{font-size:46px}.fee .w{padding-top:38px;padding-bottom:38px;gap:22px}
- .mbar{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 16px rgba(11,31,55,.12)}
+ .mbar{display:none;grid-template-columns:1.3fr 1fr;gap:8px;position:sticky;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 16px rgba(11,31,55,.12)}
  .mbar .btn{padding:13px 8px;font-size:15.5px}
+ body.past-band .mbar{display:grid}body.past-band.typing .mbar{display:none}
 }
 @media (max-width:350px){.rgrid li{padding:13px 11px}.rgrid b{font-size:23px}}
 @media print{section.results{background:none;color:#000}.rdisc{color:#333}section.results h2.h,.rgrid b{color:var(--navy-3)}section.results .eyebrow{color:var(--rust)}.rgrid li{border-color:var(--line)}.rgrid span{color:#333}}

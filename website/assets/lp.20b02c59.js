@@ -10,7 +10,16 @@
   window.dataLayer = window.dataLayer || [];
   function track(ev, extra){ var e = {event: ev, case_type: CT, geo: GEO, variant: VARIANT}; if (extra) for (var k in extra) e[k] = extra[k]; window.dataLayer.push(e); }
   window.dataLayer.push({event: "page_variant", variant: VARIANT, case_type: CT, geo: GEO, kw: B.kw || (q.get("kw") || "")});
-  document.addEventListener("click", function(e){ if (e.target.closest && e.target.closest('a[href^="tel:"]')) track("call_click"); });
+  /* isTrusted: the tag loader in the page head replays one early call tap for Tag Manager's click listener; that replay is not a second call. */
+  document.addEventListener("click", function(e){ if (e.isTrusted !== false && e.target.closest && e.target.closest('a[href^="tel:"]')) track("call_click"); });
+
+  /* The sticky phone bar repeats the hero call band and would cover the form on the first screen, so it stays hidden
+     until the band has scrolled out of view. Without a band, or without IntersectionObserver, it shows at once. */
+  (function(){
+    var band = document.querySelector(".hero .callband"), cl = document.body.classList;
+    if (!band || !("IntersectionObserver" in window)) { cl.add("past-band"); return; }
+    new IntersectionObserver(function(es){ cl.toggle("past-band", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(band);
+  })();
 
   /* The keyword variant is rendered at build time (/lp/<lander>/<kw>/) and served for ?kw= by Vercel middleware, so the
      HTML already carries the ad group's words and data-kw is set. If a base page is served with ?kw= anyway (another host,
