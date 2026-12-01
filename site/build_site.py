@@ -1271,7 +1271,7 @@ def htaccess():
     lines += ["# add a trailing slash to directory-style URLs", "RewriteCond %{REQUEST_FILENAME} !-f", "RewriteCond %{REQUEST_URI} !/$", "RewriteCond %{REQUEST_URI} !\\.[a-zA-Z0-9]{2,5}$",
               "RewriteRule ^(.*)$ /$1/ [R=301,L]", "</IfModule>", "",
               "<IfModule mod_headers.c>", 'Header set X-Content-Type-Options "nosniff"', 'Header set Referrer-Policy "strict-origin-when-cross-origin"',
-              "# PPC landing pages: never indexed (the pages also carry a noindex meta tag)", 'SetEnvIf Request_URI "^/lp/" LANDER', 'Header set X-Robots-Tag "noindex, nofollow" env=LANDER',
+              "# PPC landing pages: never indexed (the pages also carry a noindex meta tag)", 'SetEnvIf Request_URI "^/lp/" LANDER', 'Header set X-Robots-Tag "noindex, follow" env=LANDER',
               '<FilesMatch "\\.(woff2|css|svg|jpg|png)$">', 'Header set Cache-Control "public, max-age=31536000, immutable"', "</FilesMatch>", "</IfModule>", "",
               "<IfModule mod_deflate.c>", "AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml", "</IfModule>", ""]
     return "\n".join(lines)
@@ -1326,7 +1326,7 @@ def write_vercel_json():
                      for lander, kw in lander_kw_rewrites()],
         "headers": [
             {"source": "/assets/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
-            {"source": "/lp/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]},
+            {"source": "/lp/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex, follow"}]},
             {"source": "/(.*)", "headers": [{"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
                                              {"key": "X-Frame-Options", "value": "SAMEORIGIN"}, {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()"}]},
         ],

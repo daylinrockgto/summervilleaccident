@@ -1,13 +1,20 @@
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#0f2a4a">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="[[LP_CSS]]">
-<!-- Google Tag Manager -->
-<script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','[[GTM_ID]]');</script>
+<!-- Google Tag Manager, loaded on the visitor's first touch, scroll or key press, or 3 seconds after the page has loaded,
+     so its scripts never compete with the first paint. Events pushed before then wait in the dataLayer. The container's
+     phone_click tag listens for real link clicks, so a call button tapped before the container is ready is replayed to it
+     once (default prevented, so the dialer never opens twice). -->
+<script>window.dataLayer=window.dataLayer||[];(function(w,d,i){var on=0,ready=0,early=null;function go(){if(on)return;on=1;
+w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;
+j.src='https://www.googletagmanager.com/gtm.js?id='+i;j.onload=function(){ready=1;if(!early)return;setTimeout(function(){
+var a=early;early=null;a.addEventListener('click',function(e){e.preventDefault();},{once:true});
+a.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));},400);};d.head.appendChild(j);}
+d.addEventListener('click',function(e){if(ready||!e.isTrusted||!e.target.closest)return;var a=e.target.closest('a[href^="tel:"]');if(a)early=a;},true);
+['pointerdown','touchstart','keydown','scroll'].forEach(function(e){w.addEventListener(e,go,{once:true,passive:true,capture:true});});
+if(d.readyState==='complete')setTimeout(go,3000);else w.addEventListener('load',function(){setTimeout(go,3000);});
+})(window,document,'[[GTM_ID]]');</script>
 <!-- End Google Tag Manager -->
