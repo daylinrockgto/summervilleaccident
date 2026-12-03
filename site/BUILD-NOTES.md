@@ -323,6 +323,16 @@ Still open:
 
 - **Lander testimonials (for Daylin, not the client).** Before this change, the lander form and reviews band already quoted "My family settled our claim with this company following a car accident last year." A testimonial about a result falls under Rule 7.1(d)(4), and the lander footer is the only statement on those pages. That is worth raising with Daylin alongside the results decision.
 
+## CallRail swap check (December 3)
+
+Jon asked whether the paid-search tag (`cdn.calltrk.com/companies/571761726/d821a75fce97d2d76a7e/12/swap.js`) is installed correctly, because the number was not switching for him. Checked against the live site in fresh headless browsers.
+
+- **Installed correctly.** The tag is on all 51 pages under `/lp/`, from the shared footer part. A new visitor arriving with a Google click gets a pool number in every `tel:` link and every visible number about 1.2 to 1.5 seconds after the page starts loading. It swaps for `gclid`, for `gbraid` alone, for `wbraid` alone, for `utm_source=google&utm_medium=cpc` alone, on phones and on desktop, and on the Summerville, personal injury, statewide and sitelink landers.
+- **Why it can look broken.** CallRail's settings for this company, read from its script: the visitor cookie lasts 180 days, and a new source does not replace the first one (`trump_sources` and `trump_landing_param` are off). Anyone who has opened the site before without an ad click stays "direct" for 180 days and never sees a pool number, even on a URL with a click ID. Confirmed by test: a direct visit followed by an ad click in the same browser showed (843) 242-0821 both times. Test in a private window, with the click ID on the first page load.
+- **The pool holds four numbers**: (843) 306-8115, 396-5249, 632-5431 and 417-0581. Each visitor holds one for about one to two minutes after leaving. Ten test visits in a row emptied it, and the fifth onward saw (843) 242-0821 until numbers came back. Four is enough for the current three clicks a day and not enough for repeated testing or a busier campaign.
+- **A visit with no ad parameters shows (843) 242-0821** by design, and so does every page outside `/lp/`: the main site carries the organic company's tag, whose swap target is still the retired 419-6653.
+- **For LLG in CallRail:** let a paid click replace an earlier direct source for returning visitors, add numbers to the pool before spend grows, and change the organic tracker's swap target to (843) 242-0821.
+
 ## Audit fixes on the landers (December 1)
 
 `PPC-AUDIT-2026-12-01.md` is the audit: the November 22 to December 1 keyword report (29 clicks, 1 conversion, expected CTR below average on all 77 scored keywords, landing page experience below average on 70) and a live end-to-end test that showed tracking works. Jon asked for the site fixes the same day.
